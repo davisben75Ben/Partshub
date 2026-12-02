@@ -157,7 +157,7 @@ async function stripeWebhook(request,env) {
   const obj=event.data?.object||{};
   if (event.type==="checkout.session.completed") {
     const shopId=obj.metadata?.shop_id||obj.client_reference_id;
-    if (shopId) await db.prepare("UPDATE professional_shops SET stripe_customer_id=?,stripe_subscription_id=?,membership_status='incomplete',updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(obj.customer||null,obj.subscription||null,shopId).run();
+    if (shopId) await db.prepare("UPDATE professional_shops SET stripe_customer_id=?,stripe_subscription_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(obj.customer||null,obj.subscription||null,shopId).run();
   } else if (event.type==="customer.subscription.created" || event.type==="customer.subscription.updated" || event.type==="customer.subscription.deleted") {
     const shopId=obj.metadata?.shop_id;
     if (shopId) {
