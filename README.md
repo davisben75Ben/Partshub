@@ -44,3 +44,10 @@ Wallpaper update: a bundled vehicle illustration is always visible behind the in
 - The main navigation links to the Professional page.
 - This is intentionally a non-authenticated preview: no passwords, payments, shop records, or technical catalog data are collected or displayed.
 - Secure authentication, shop/location membership billing, employee access, and licensed technical data require separate backend and provider agreements before activation.
+
+
+## Professional account and billing backend scaffold
+- \`professional-portal.js\` provides Cloudflare Access-authenticated shop registration, shop/member lookup, time-limited employee invitations, Stripe Checkout session creation, and signed Stripe webhook handling.
+- \`db/professional-schema.sql\` defines shop, employee, invitation, and webhook-event tables.
+- See \`db/PROFESSIONAL_SETUP.md\` for required Cloudflare D1, Access and Stripe setup.
+- This backend is deliberately not live until the D1 binding, Access issuer/audience, Stripe Price IDs, webhook secret, and Access application policy are configured and tested. Do not deploy production registration before those steps.
