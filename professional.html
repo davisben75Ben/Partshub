@@ -24,6 +24,16 @@ ul{padding-left:20px}.status{display:inline-block;padding:5px 9px;border-radius:
 .steps{counter-reset:step;display:grid;gap:12px}.step{padding:15px;border:1px solid #34343a;border-radius:11px;background:#111115}.step strong{color:#fff}
 footer{max-width:1050px;margin:auto;padding:0 20px 35px;color:#92929d;font-size:12px}
 @media(max-width:650px){main{padding:30px 16px 55px}.grid{grid-template-columns:1fr}.nav{align-items:flex-start}nav{width:100%;justify-content:space-between;gap:10px}nav a{font-size:13px}}
+
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:grid;gap:6px;color:#ddd;font-size:13px;font-weight:650}
+.field input,.field select{width:100%;padding:12px;border:1px solid #555;border-radius:8px;background:#09090c;color:#fff;font:inherit}
+.action{border:0;border-radius:8px;background:#e50920;color:#fff;padding:12px 16px;font-weight:800;cursor:pointer}
+.action.secondary{background:#34343b}.action:disabled{opacity:.5;cursor:not-allowed}
+#accountStatus{color:#ffc1c8;line-height:1.5;white-space:pre-wrap}
+.shop-row{border-top:1px solid #38383e;padding:14px 0;display:grid;gap:8px}
+.shop-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:650px){.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -37,9 +47,116 @@ footer{max-width:1050px;margin:auto;padding:0 20px 35px;color:#92929d;font-size:
 <section class="card"><span class="status">PLANNED SHOP TOOLS</span><h2>Technical reference library</h2><ul><li>Fluid capacities and fluid specifications</li><li>Engine and transmission reference information</li><li>OEM and aftermarket part-number cross-references</li><li>Vehicle-specific technical lookup</li></ul></section>
 <section class="card"><span class="status">SHOP-WIDE MEMBERSHIP CONCEPT</span><h2>One shop account</h2><p>The planned membership is priced per physical shop location, rather than per employee. Multiple authorized employees at that location would use the shop account, subject to the final account and licensing terms.</p></section>
 </div>
-<section class="card"><h2>How professional access will work</h2><div class="steps"><div class="step"><strong>1. Register the shop</strong><br><span class="lead">A shop owner or authorized manager creates the business account.</span></div><div class="step"><strong>2. Activate membership</strong><br><span class="lead">Membership and billing become available after the payment and account systems are implemented.</span></div><div class="step"><strong>3. Use authorized reference data</strong><br><span class="lead">Technical information appears only after PartsHub has the necessary data rights and provider access.</span></div></div></section>
+
+<section class="card" id="account">
+  <span class="status">ACCOUNT SETUP</span>
+  <h2>Professional shop account</h2>
+  <p id="accountStatus">The account system is being configured. No password or card details are requested on this page.</p>
+  <form id="shopForm">
+    <h3>Register your shop</h3>
+    <div class="form-grid">
+      <label class="field">Shop name<input name="shopName" maxlength="120" required></label>
+      <label class="field">Legal business name (optional)<input name="legalName" maxlength="160"></label>
+      <label class="field">Street address<input name="addressLine1" maxlength="180" required></label>
+      <label class="field">City<input name="city" maxlength="100" required></label>
+      <label class="field">State / region<input name="region" maxlength="60" required></label>
+      <label class="field">ZIP code<input name="postalCode" maxlength="20" required></label>
+    </div>
+    <p><button class="action" type="submit">Create shop profile</button></p>
+  </form>
+  <div id="shopList" aria-live="polite"></div>
+  <div id="invitePanel" hidden>
+    <h3>Invite an employee</h3>
+    <form id="inviteForm">
+      <div class="form-grid">
+        <label class="field">Employee email<input name="email" type="email" maxlength="254" required></label>
+        <label class="field">Access level<select name="role"><option value="employee">Employee</option><option value="admin">Shop administrator</option></select></label>
+      </div>
+      <p><button class="action secondary" type="submit">Create invitation link</button></p>
+    </form>
+    <p id="inviteResult"></p>
+  </div>
+  <div id="acceptPanel" hidden>
+    <h3>Accept shop invitation</h3>
+    <p>A one-time invitation was included in this page link. Sign in with the email address the shop invited.</p>
+    <button class="action secondary" id="acceptInvite" type="button">Accept invitation</button>
+  </div>
+</section>
+\n<section class="card"><h2>How professional access will work</h2><div class="steps"><div class="step"><strong>1. Register the shop</strong><br><span class="lead">A shop owner or authorized manager creates the business account.</span></div><div class="step"><strong>2. Activate membership</strong><br><span class="lead">Membership and billing become available after the payment and account systems are implemented.</span></div><div class="step"><strong>3. Use authorized reference data</strong><br><span class="lead">Technical information appears only after PartsHub has the necessary data rights and provider access.</span></div></div></section>
 <p class="lead">The original PartsHub mission stays the same: search once, compare participating retailers, see their actual prices, and choose where to buy.</p>
 </main>
 <footer>PartsHub Professional preview · No live authentication, subscription billing, or licensed technical database is connected.</footer>
+
+<script>
+(function(){
+ const status=document.getElementById("accountStatus");
+ const list=document.getElementById("shopList");
+ const invitePanel=document.getElementById("invitePanel");
+ const inviteResult=document.getElementById("inviteResult");
+ const params=new URLSearchParams(location.search);
+ const inviteToken=params.get("invite");
+ if(inviteToken) document.getElementById("acceptPanel").hidden=false;
+ let shops=[];
+ async function api(path,options){
+   const response=await fetch(path,{credentials:"same-origin",...options,headers:{"content-type":"application/json",...(options&&options.headers||{})}});
+   let data={};try{data=await response.json()}catch{}
+   if(!response.ok)throw new Error(data.error||"The professional service is not available yet.");
+   return data;
+ }
+ function showShops(){
+   list.innerHTML="";
+   shops.forEach(shop=>{
+     const row=document.createElement("div");row.className="shop-row";
+     const title=document.createElement("strong");title.textContent=shop.shopName+" — "+shop.membershipStatus;
+     const details=document.createElement("span");details.textContent="Role: "+shop.role+" · "+(shop.membershipPlan||"No plan selected");
+     row.append(title,details);
+     if(shop.role==="owner"||shop.role==="admin"){
+       const actions=document.createElement("div");actions.className="shop-actions";
+       ["monthly","annual"].forEach(plan=>{
+         const button=document.createElement("button");button.className="action secondary";button.type="button";
+         button.textContent=plan==="monthly"?"Monthly membership":"Annual membership";
+         button.addEventListener("click",async()=>{
+           button.disabled=true;
+           try{const result=await api("/api/professional/checkout",{method:"POST",body:JSON.stringify({shopId:shop.shopId,plan})});location.href=result.checkoutUrl}
+           catch(error){status.textContent=error.message;button.disabled=false}
+         });
+         actions.append(button);
+       });
+       row.append(actions);
+     }
+     list.append(row);
+   });
+   invitePanel.hidden=!shops.some(s=>s.role==="owner"||s.role==="admin");
+ }
+ async function load(){
+   try{
+     const data=await api("/api/professional/me");
+     shops=data.shops||[];
+     status.textContent="Signed in as "+data.email+". Shop account services are connected.";
+     showShops();
+   }catch(error){
+     status.textContent=error.message+" Once Cloudflare Access and the PartsHub database are configured, sign-in and shop registration will work here.";
+   }
+ }
+ document.getElementById("shopForm").addEventListener("submit",async event=>{
+   event.preventDefault();const form=new FormData(event.currentTarget),body=Object.fromEntries(form.entries());
+   status.textContent="Creating shop profile...";
+   try{const result=await api("/api/professional/register",{method:"POST",body:JSON.stringify(body)});status.textContent=result.message;event.currentTarget.reset();await load()}
+   catch(error){status.textContent=error.message}
+ });
+ document.getElementById("inviteForm").addEventListener("submit",async event=>{
+   event.preventDefault();const body=Object.fromEntries(new FormData(event.currentTarget).entries());
+   const shop=shops.find(s=>s.role==="owner"||s.role==="admin");
+   if(!shop){inviteResult.textContent="An administrator shop account is required.";return}
+   try{const result=await api("/api/professional/invite",{method:"POST",body:JSON.stringify({...body,shopId:shop.shopId})});inviteResult.textContent=result.message+" "+result.inviteUrl}
+   catch(error){inviteResult.textContent=error.message}
+ });
+ document.getElementById("acceptInvite").addEventListener("click",async()=>{
+   try{const result=await api("/api/professional/accept-invite",{method:"POST",body:JSON.stringify({token:inviteToken})});status.textContent=result.message;history.replaceState({},"",location.pathname);document.getElementById("acceptPanel").hidden=true;await load()}
+   catch(error){status.textContent=error.message}
+ });
+ load();
+})();
+</script>
 </body>
 </html>
