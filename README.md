@@ -37,3 +37,17 @@ Open `showcase.html` for the partner-facing landing page. `index.html` is the co
 On the customer search page, changing year/make/model looks for a Wikimedia Commons vehicle photo, displays a source/license link, and falls back to the normal background if no suitable photo is available. Search results are illustrative and not verified as exact vehicle photos. Visitors may upload their own local photo for the session (not transmitted to PartsHub). This uses a third-party API and requires an internet connection. Before production, confirm individual image licenses and attribution requirements.
 
 Wallpaper update: a bundled vehicle illustration is always visible behind the interface. Wikimedia Commons images may replace it if an appropriate photo is found; uploaded vehicle photos work without external image search. The illustration is not a specific vehicle model.
+
+
+## Professional portal foundation
+- \`professional.html\` is a public-facing preview of the planned shop-focused area.
+- The main navigation links to the Professional page.
+- This is intentionally a non-authenticated preview: no passwords, payments, shop records, or technical catalog data are collected or displayed.
+- Secure authentication, shop/location membership billing, employee access, and licensed technical data require separate backend and provider agreements before activation.
+
+
+## Professional account and billing backend scaffold
+- \`professional-portal.js\` provides Cloudflare Access-authenticated shop registration, shop/member lookup, time-limited employee invitations, Stripe Checkout session creation, and signed Stripe webhook handling.
+- \`db/professional-schema.sql\` defines shop, employee, invitation, and webhook-event tables.
+- See \`db/PROFESSIONAL_SETUP.md\` for required Cloudflare D1, Access and Stripe setup.
+- This backend is deliberately not live until the D1 binding, Access issuer/audience, Stripe Price IDs, webhook secret, and Access application policy are configured and tested. Do not deploy production registration before those steps.

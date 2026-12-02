@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090c">
+<title>PartsHub Professional | Shop Resources</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#f5f5f7;background:#09090c;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#211116 0%,#09090c 58%);min-height:100vh}
+header{border-bottom:1px solid #71121c;background:#09090cf5;padding:16px 20px}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:27px;font-weight:900;letter-spacing:-1px;color:#fff;text-decoration:none}.brand span{color:#e50920}
+nav{display:flex;gap:20px;flex-wrap:wrap}a{color:#ff7884}nav a{color:#eee;text-decoration:none;font-weight:650}
+main{max-width:1050px;margin:auto;padding:42px 20px 70px}
+.eyebrow{color:#ff7884;font-size:12px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:12px 0}
+.lead{max-width:720px;color:#c4c4cc;font-size:18px;line-height:1.6}
+.notice{margin:26px 0;padding:16px 18px;border:1px solid #71303a;border-left:4px solid #e50920;border-radius:12px;background:#1c1115;color:#f3dce0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.card{padding:22px;border:1px solid #38383e;border-radius:15px;background:#141418}
+.card h2{margin:0 0 10px;font-size:21px}.card p,.card li{color:#c3c3cc;line-height:1.55}
+ul{padding-left:20px}.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#302027;color:#ff9ba5;font-size:11px;font-weight:800;letter-spacing:.05em}
+.steps{counter-reset:step;display:grid;gap:12px}.step{padding:15px;border:1px solid #34343a;border-radius:11px;background:#111115}.step strong{color:#fff}
+footer{max-width:1050px;margin:auto;padding:0 20px 35px;color:#92929d;font-size:12px}
+@media(max-width:650px){main{padding:30px 16px 55px}.grid{grid-template-columns:1fr}.nav{align-items:flex-start}nav{width:100%;justify-content:space-between;gap:10px}nav a{font-size:13px}}
+
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:grid;gap:6px;color:#ddd;font-size:13px;font-weight:650}
+.field input,.field select{width:100%;padding:12px;border:1px solid #555;border-radius:8px;background:#09090c;color:#fff;font:inherit}
+.action{border:0;border-radius:8px;background:#e50920;color:#fff;padding:12px 16px;font-weight:800;cursor:pointer}
+.action.secondary{background:#34343b}.action:disabled{opacity:.5;cursor:not-allowed}
+#accountStatus{color:#ffc1c8;line-height:1.5;white-space:pre-wrap}
+.shop-row{border-top:1px solid #38383e;padding:14px 0;display:grid;gap:8px}
+.shop-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:650px){.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="index.html">Parts<span>Hub</span></a><nav aria-label="Main navigation"><a href="index.html">Find Parts</a><a href="showcase.html">Partnerships</a><a href="supplier.html">Suppliers</a><a href="professional.html" aria-current="page">Professional</a></nav></div></header>
+<main>
+<div class="eyebrow">PartsHub Professional</div>
+<h1>More information for the people who keep vehicles moving.</h1>
+<p class="lead">A planned shop-focused area for vehicle specifications, fluid capacities, technical references and authorized parts cross-references—alongside the PartsHub parts-finding experience.</p>
+<div class="notice"><strong>Professional access is being prepared.</strong><br>Shop accounts, secure sign-in, subscriptions and technical-data access are not active yet. This preview does not collect login credentials or accept payments.</div>
+<div class="grid">
+<section class="card"><span class="status">PLANNED SHOP TOOLS</span><h2>Technical reference library</h2><ul><li>Fluid capacities and fluid specifications</li><li>Engine and transmission reference information</li><li>OEM and aftermarket part-number cross-references</li><li>Vehicle-specific technical lookup</li></ul></section>
+<section class="card"><span class="status">SHOP-WIDE MEMBERSHIP CONCEPT</span><h2>One shop account</h2><p>The planned membership is priced per physical shop location, rather than per employee. Multiple authorized employees at that location would use the shop account, subject to the final account and licensing terms.</p></section>
+</div>
+
+<section class="card" id="account">
+  <span class="status">ACCOUNT SETUP</span>
+  <h2>Professional shop account</h2>
+  <p id="accountStatus">The account system is being configured. No password or card details are requested on this page.</p>
+  <form id="shopForm">
+    <h3>Register your shop</h3>
+    <div class="form-grid">
+      <label class="field">Shop name<input name="shopName" maxlength="120" required></label>
+      <label class="field">Legal business name (optional)<input name="legalName" maxlength="160"></label>
+      <label class="field">Street address<input name="addressLine1" maxlength="180" required></label>
+      <label class="field">City<input name="city" maxlength="100" required></label>
+      <label class="field">State / region<input name="region" maxlength="60" required></label>
+      <label class="field">ZIP code<input name="postalCode" maxlength="20" required></label>
+    </div>
+    <p><button class="action" type="submit">Create shop profile</button></p>
+  </form>
+  <div id="shopList" aria-live="polite"></div>
+  <div id="invitePanel" hidden>
+    <h3>Invite an employee</h3>
+    <form id="inviteForm">
+      <div class="form-grid">
+        <label class="field">Employee email<input name="email" type="email" maxlength="254" required></label>
+        <label class="field">Access level<select name="role"><option value="employee">Employee</option><option value="admin">Shop administrator</option></select></label>
+      </div>
+      <p><button class="action secondary" type="submit">Create invitation link</button></p>
+    </form>
+    <p id="inviteResult"></p>
+  </div>
+  <div id="acceptPanel" hidden>
+    <h3>Accept shop invitation</h3>
+    <p>A one-time invitation was included in this page link. Sign in with the email address the shop invited.</p>
+    <button class="action secondary" id="acceptInvite" type="button">Accept invitation</button>
+  </div>
+</section>
+
+
+<section class="card" id="technical-library">
+<span class="status">PROFESSIONAL REFERENCE LIBRARY · PREVIEW</span>
+<h2>Vehicle technical information</h2>
+<p>Choose a vehicle first, then open the reference you need. Coverage will depend on the licensed data provider and vehicle application.</p>
+<div class="grid">
+<div class="card"><h3>Fluid capacities & specifications</h3><p>Engine oil, coolant, transmission, differential, transfer case, brake and power-steering fluids where applicable. Include capacity, specification, and service notes.</p></div>
+<div class="card"><h3>Engine firing orders</h3><p>Manufacturer- and engine-specific firing order, cylinder numbering, and ignition-coil layout references.</p></div>
+<div class="card"><h3>Diagnostic trouble codes</h3><p>Code definition, manufacturer-specific description, affected system, and—when licensed—possible causes, checks, and diagnostic procedures.</p></div>
+<div class="card"><h3>Technical specifications</h3><p>Engine and transmission details, tune-up data, torque specifications, and other verified service references as provider rights allow.</p></div>
+</div>
+<div class="notice"><strong>Data integrity comes first.</strong><br>This is a layout preview, not a live repair database. No capacities, firing orders, code definitions, or repair steps are being invented or presented as verified data.</div>
+</section>
+<section class="card"><h2>How professional access will work</h2><div class="steps"><div class="step"><strong>1. Register the shop</strong><br><span class="lead">A shop owner or authorized manager creates the business account.</span></div><div class="step"><strong>2. Activate membership</strong><br><span class="lead">Membership and billing become available after the payment and account systems are implemented.</span></div><div class="step"><strong>3. Use authorized reference data</strong><br><span class="lead">Technical information appears only after PartsHub has the necessary data rights and provider access.</span></div></div></section>
+<p class="lead">The original PartsHub mission stays the same: search once, compare participating retailers, see their actual prices, and choose where to buy.</p>
+</main>
+<footer>PartsHub Professional preview · No live authentication, subscription billing, or licensed technical database is connected.</footer>
+
+<script>
+(function(){
+ const status=document.getElementById("accountStatus");
+ const list=document.getElementById("shopList");
+ const invitePanel=document.getElementById("invitePanel");
+ const inviteResult=document.getElementById("inviteResult");
+ const params=new URLSearchParams(location.search);
+ const inviteToken=params.get("invite");
+ if(inviteToken) document.getElementById("acceptPanel").hidden=false;
+ let shops=[];
+ async function api(path,options){
+   const response=await fetch(path,{credentials:"same-origin",...options,headers:{"content-type":"application/json",...(options&&options.headers||{})}});
+   let data={};try{data=await response.json()}catch{}
+   if(!response.ok)throw new Error(data.error||"The professional service is not available yet.");
+   return data;
+ }
+ function showShops(){
+   list.innerHTML="";
+   shops.forEach(shop=>{
+     const row=document.createElement("div");row.className="shop-row";
+     const title=document.createElement("strong");title.textContent=shop.shopName+" — "+shop.membershipStatus;
+     const details=document.createElement("span");details.textContent="Role: "+shop.role+" · "+(shop.membershipPlan||"No plan selected");
+     row.append(title,details);
+     if(shop.role==="owner"||shop.role==="admin"){
+       const actions=document.createElement("div");actions.className="shop-actions";
+       ["monthly","annual"].forEach(plan=>{
+         const button=document.createElement("button");button.className="action secondary";button.type="button";
+         button.textContent=plan==="monthly"?"Monthly membership":"Annual membership";
+         button.addEventListener("click",async()=>{
+           button.disabled=true;
+           try{const result=await api("/api/professional/checkout",{method:"POST",body:JSON.stringify({shopId:shop.shopId,plan})});location.href=result.checkoutUrl}
+           catch(error){status.textContent=error.message;button.disabled=false}
+         });
+         actions.append(button);
+       });
+       row.append(actions);
+     }
+     list.append(row);
+   });
+   invitePanel.hidden=!shops.some(s=>s.role==="owner"||s.role==="admin");
+ }
+ async function load(){
+   try{
+     const data=await api("/api/professional/me");
+     shops=data.shops||[];
+     status.textContent="Signed in as "+data.email+". Shop account services are connected.";
+     showShops();
+   }catch(error){
+     status.textContent=error.message+" Once Cloudflare Access and the PartsHub database are configured, sign-in and shop registration will work here.";
+   }
+ }
+ document.getElementById("shopForm").addEventListener("submit",async event=>{
+   event.preventDefault();const form=new FormData(event.currentTarget),body=Object.fromEntries(form.entries());
+   status.textContent="Creating shop profile...";
+   try{const result=await api("/api/professional/register",{method:"POST",body:JSON.stringify(body)});status.textContent=result.message;event.currentTarget.reset();await load()}
+   catch(error){status.textContent=error.message}
+ });
+ document.getElementById("inviteForm").addEventListener("submit",async event=>{
+   event.preventDefault();const body=Object.fromEntries(new FormData(event.currentTarget).entries());
+   const shop=shops.find(s=>s.role==="owner"||s.role==="admin");
+   if(!shop){inviteResult.textContent="An administrator shop account is required.";return}
+   try{const result=await api("/api/professional/invite",{method:"POST",body:JSON.stringify({...body,shopId:shop.shopId})});inviteResult.textContent=result.message+" "+result.inviteUrl}
+   catch(error){inviteResult.textContent=error.message}
+ });
+ document.getElementById("acceptInvite").addEventListener("click",async()=>{
+   try{const result=await api("/api/professional/accept-invite",{method:"POST",body:JSON.stringify({token:inviteToken})});status.textContent=result.message;history.replaceState({},"",location.pathname);document.getElementById("acceptPanel").hidden=true;await load()}
+   catch(error){status.textContent=error.message}
+ });
+ load();
+})();
+</script>
+</body>
+</html>
