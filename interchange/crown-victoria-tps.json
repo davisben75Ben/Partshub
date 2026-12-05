@@ -1,0 +1,26 @@
+{
+  "record_id": "ford-crown-victoria-tps-research-001",
+  "component": "Throttle position sensor",
+  "vehicle": {
+    "make": "Ford",
+    "model": "Crown Victoria",
+    "year": null,
+    "engine": null,
+    "trim": null
+  },
+  "oem": {
+    "brand": "Motorcraft",
+    "service_part_number": null,
+    "engineering_part_number": null
+  },
+  "status": "research_pending",
+  "verified_interchanges": [],
+  "verified_fitments": [],
+  "candidate_brands": [
+    "Duralast",
+    "Standard Motor Products"
+  ],
+  "notes": "No OEM or aftermarket interchange verified yet. Do not display as a confirmed fit.",
+  "sources": [],
+  "last_verified_at": null
+}
