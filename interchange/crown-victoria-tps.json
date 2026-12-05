@@ -14,14 +14,46 @@
     "engineering_part_number": null,
     "ford_service_part_number": "6L2Z-9B989-D"
   },
-  "status": "research_pending",
-  "verified_interchanges": [],
+  "status": "partially_verified",
+  "verified_interchanges": [
+    {
+      "brand": "Standard Motor Products",
+      "part_number": "TH381",
+      "fit_type": "conditional",
+      "conditions": "Cross-reference reported by A-Premium and FinditParts; confirm exact 2011 Crown Victoria trim and connector before declaring direct fit.",
+      "source_url": "https://a-premium.com/product/Throttle-Position-Sensor-for-2005-2011-Ford-Crown-Victoria-7wtUTyOFJT",
+      "verified_at": "2026-12-05"
+    }
+  ],
   "verified_fitments": [],
   "candidate_brands": [
     "Duralast",
     "Standard Motor Products"
   ],
-  "notes": "2011 Crown Victoria 4.6L V8 research anchor. DY-1164 / 6L2Z-9B989-D reported in Ford catalog research; independent source documentation and aftermarket interchange still pending. DY-1116 is NOT confirmed interchangeable.",
-  "sources": [],
-  "last_verified_at": null
+  "notes": "DY-1164 and Ford 6L2Z-9B989-D linked by OEM parts catalogs. TH381 aftermarket cross-reference reported, but Crown Victoria trim coverage conflicts between suppliers; no universal 2011 fitment confirmed. DY-1116 not established as equivalent. Do not show unqualified direct-fit claim.",
+  "sources": [
+    "https://www.fordpartsdeal.com/oem/ford~potentiometer-engine-throttle~6l2z-9b989-d",
+    "https://www.tascaparts.com/oem-parts/ford-throttle-position-sensor-6l2z9b989d",
+    "https://www.finditparts.com/products/16730491/uro-parts-fd0317841",
+    "https://a-premium.com/product/Throttle-Position-Sensor-for-2005-2011-Ford-Crown-Victoria-7wtUTyOFJT",
+    "https://www.napaonline.com/en/p/MFTDY1164"
+  ],
+  "last_verified_at": "2026-12-05",
+  "oem_supersessions": [
+    "3L5Z-9B989-AA",
+    "4W4Z-9B989-AA",
+    "6L2Z-9B989-A",
+    "6L2Z-9B989-B"
+  ],
+  "fitment_evidence": [
+    {
+      "vehicle": "2005-2011 Ford Crown Victoria",
+      "note": "FordPartsDeal lists 2005-2011 including Police Interceptor; A-Premium excludes Police Package; NAPA buyer guide lists only 2005-2006. Conflicting catalog coverage: verify trim/VIN.",
+      "source_urls": [
+        "https://www.fordpartsdeal.com/oem/ford~potentiometer-engine-throttle~6l2z-9b989-d",
+        "https://a-premium.com/product/Throttle-Position-Sensor-for-2005-2011-Ford-Crown-Victoria-7wtUTyOFJT",
+        "https://www.napaonline.com/en/p/MFTDY1164"
+      ]
+    }
+  ]
 }
