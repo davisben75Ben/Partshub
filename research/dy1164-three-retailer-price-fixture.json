@@ -1,0 +1,34 @@
+{
+  "partNumber": "DY-1164",
+  "checkedDate": "2026-12-05",
+  "offers": [
+    {
+      "retailer": "PartsGeek",
+      "price": 79.97,
+      "currency": "USD",
+      "partNumber": "DY-1164",
+      "url": "https://www.partsgeek.com/mmparts/throttle_position_sensor/ford/f250_super_duty.html",
+      "priceBasis": "previously observed public page, not refreshed this turn",
+      "exactPart": true
+    },
+    {
+      "retailer": "AutoZone",
+      "price": 114.99,
+      "currency": "USD",
+      "partNumber": "DY-1164",
+      "url": "https://www.autozone.com/p/motorcraft-throttle-position-sensor-dy-1164/1687001",
+      "priceBasis": "public product listing",
+      "exactPart": true
+    },
+    {
+      "retailer": "Advance Auto Parts",
+      "price": 124.99,
+      "currency": "USD",
+      "partNumber": "DY-1164",
+      "url": "https://shop.advanceautoparts.com/find/mercury-cougar-throttle-position-sensors",
+      "priceBasis": "public catalog from-price; not checkout quote",
+      "exactPart": true
+    }
+  ],
+  "notes": "Reference prices for comparison tests only. Advance listing appears on Mercury Cougar catalog, not 2011 Crown Victoria page; exact part number matched. Prices may vary by location and time. GitHub file is not a deployed live feed."
+}
