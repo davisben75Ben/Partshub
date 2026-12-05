@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PartsHub verified interchange record",
+  "type": "object",
+  "required": [
+    "record_id",
+    "component",
+    "vehicle",
+    "oem",
+    "status",
+    "verified_interchanges",
+    "verified_fitments",
+    "sources"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "component": {
+      "type": "string"
+    },
+    "vehicle": {
+      "type": "object",
+      "properties": {
+        "make": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "engine": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "oem": {
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string"
+        },
+        "service_part_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "engineering_part_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "research_pending",
+        "partially_verified",
+        "verified"
+      ]
+    },
+    "verified_interchanges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "brand",
+          "part_number",
+          "fit_type",
+          "source_url",
+          "verified_at"
+        ],
+        "properties": {
+          "brand": {
+            "type": "string"
+          },
+          "part_number": {
+            "type": "string"
+          },
+          "fit_type": {
+            "enum": [
+              "direct",
+              "conditional"
+            ]
+          },
+          "conditions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "verified_fitments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "year",
+          "make",
+          "model",
+          "engine",
+          "source_url"
+        ],
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "make": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  }
+}
