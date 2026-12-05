@@ -6,7 +6,7 @@
     "model": "Crown Victoria",
     "year": 2011,
     "engine": "4.6L V8",
-    "trim": null
+    "trim": "Standard civilian (non-Police Interceptor)"
   },
   "oem": {
     "brand": "Motorcraft",
@@ -30,7 +30,7 @@
     "Duralast",
     "Standard Motor Products"
   ],
-  "notes": "DY-1164 and Ford 6L2Z-9B989-D linked by OEM parts catalogs. TH381 aftermarket cross-reference reported, but Crown Victoria trim coverage conflicts between suppliers; no universal 2011 fitment confirmed. DY-1116 not established as equivalent. Do not show unqualified direct-fit claim.",
+  "notes": "DY-1164 and Ford 6L2Z-9B989-D linked by OEM parts catalogs. TH381 aftermarket cross-reference reported, but Crown Victoria trim coverage conflicts between suppliers; no universal 2011 fitment confirmed. DY-1116 not established as equivalent. Do not show unqualified direct-fit claim. Separate Police Interceptor as a vehicle variant; never assume all police-package parts differ or match.",
   "sources": [
     "https://www.fordpartsdeal.com/oem/ford~potentiometer-engine-throttle~6l2z-9b989-d",
     "https://www.tascaparts.com/oem-parts/ford-throttle-position-sensor-6l2z9b989d",
@@ -54,6 +54,19 @@
         "https://a-premium.com/product/Throttle-Position-Sensor-for-2005-2011-Ford-Crown-Victoria-7wtUTyOFJT",
         "https://www.napaonline.com/en/p/MFTDY1164"
       ]
+    }
+  ],
+  "application_categories": [
+    {
+      "category": "civilian",
+      "label": "Crown Victoria (standard)",
+      "fitment_status": "catalog_supported_pending_final_verification"
+    },
+    {
+      "category": "police_interceptor",
+      "label": "Crown Victoria Police Interceptor (P71/P7B)",
+      "fitment_status": "unverified_conflicting_catalogs",
+      "notes": "Do not automatically inherit civilian aftermarket fitment; verify by VIN/part and equipment."
     }
   ]
 }
