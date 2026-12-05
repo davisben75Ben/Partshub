@@ -4,14 +4,15 @@
   "vehicle": {
     "make": "Ford",
     "model": "Crown Victoria",
-    "year": null,
-    "engine": null,
+    "year": 2011,
+    "engine": "4.6L V8",
     "trim": null
   },
   "oem": {
     "brand": "Motorcraft",
-    "service_part_number": null,
-    "engineering_part_number": null
+    "service_part_number": "DY-1164",
+    "engineering_part_number": null,
+    "ford_service_part_number": "6L2Z-9B989-D"
   },
   "status": "research_pending",
   "verified_interchanges": [],
@@ -20,7 +21,7 @@
     "Duralast",
     "Standard Motor Products"
   ],
-  "notes": "No OEM or aftermarket interchange verified yet. Do not display as a confirmed fit.",
+  "notes": "2011 Crown Victoria 4.6L V8 research anchor. DY-1164 / 6L2Z-9B989-D reported in Ford catalog research; independent source documentation and aftermarket interchange still pending. DY-1116 is NOT confirmed interchangeable.",
   "sources": [],
   "last_verified_at": null
 }
